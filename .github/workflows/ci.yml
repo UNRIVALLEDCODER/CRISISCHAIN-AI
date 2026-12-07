@@ -27,6 +27,7 @@ jobs:
     - name: Run endpoint tests
       run: |
         cd backend
+        python -m unittest test_vercel_runtime.py
         python -m uvicorn main:app --host 127.0.0.1 --port 8000 > "$RUNNER_TEMP/backend.log" 2>&1 &
         server_pid=$!
         trap 'kill "$server_pid" 2>/dev/null || true' EXIT

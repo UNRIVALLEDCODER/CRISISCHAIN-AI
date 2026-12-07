@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 import httpx
 import os
+import tempfile
 from datetime import datetime
 from dotenv import load_dotenv
 from disaster_engine import SimulationRequest, evaluate_cascading_failure
@@ -28,8 +29,12 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-# Simple geocode cache persisted to disk to reduce external calls
-DATA_DIR = Path(__file__).resolve().parents[1] / "data"
+# Vercel functions can write only to their temporary filesystem.
+DATA_DIR = (
+    Path(tempfile.gettempdir()) / "crisischain-ai"
+    if os.getenv("VERCEL") == "1"
+    else Path(__file__).resolve().parents[1] / "data"
+)
 GEOCODE_CACHE_FILE = DATA_DIR / "geocode_cache.json"
 DATA_DIR.mkdir(parents=True, exist_ok=True)
 

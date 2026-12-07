@@ -27,7 +27,7 @@ The map uses district boundary GeoJSON under `frontend/public/data`; see that di
 
 The FastAPI application is in `backend/main.py`; the cascading scenario model is in `backend/disaster_engine.py`. The API provides health, weather, geocoding, AI-query, hotspot, and scenario-simulation endpoints. FastAPI exposes interactive API documentation at `/docs`.
 
-Weather data is requested from Open-Meteo. Location lookup uses configured application data and external geocoding services. An optional Groq or OpenAI-compatible provider can enhance AI responses; without a provider key, the application uses its built-in fallback. The geocoding cache is stored at runtime under the root `data/` directory and is not source-controlled.
+Weather data is requested from Open-Meteo. Location lookup uses configured application data and external geocoding services. An optional Groq or OpenAI-compatible provider can enhance AI responses; without a provider key, the application uses its built-in fallback. The geocoding cache is stored under the root `data/` directory during local development and under the runtime temporary directory on Vercel; neither cache is source-controlled or durable on Vercel.
 
 ## Scenario model and limitations
 
