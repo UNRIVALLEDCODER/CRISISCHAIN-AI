@@ -15,6 +15,7 @@ The Vite development server proxies API requests to `http://127.0.0.1:8000`. Sta
 
 - `npm run dev` — start the development server
 - `npm run lint` — run ESLint
+- `npm test` — verify the Vercel service and routing configuration
 - `npm run build` — create a production build
 - `npm run preview` — preview the production build locally
 

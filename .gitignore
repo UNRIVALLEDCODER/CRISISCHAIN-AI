@@ -34,6 +34,7 @@ build/
 *.swp
 *.swo
 *~
+.tsupgrader/
 
 # OS
 .DS_Store

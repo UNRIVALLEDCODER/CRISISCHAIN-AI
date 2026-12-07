@@ -62,6 +62,11 @@ jobs:
       run: |
         cd frontend
         npm run build
+
+    - name: Test deployment configuration
+      run: |
+        cd frontend
+        npm test
     
     - name: Check build size
       run: |

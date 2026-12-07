@@ -102,6 +102,7 @@ python test_all.py
 
 # Frontend lint and production build
 cd ..\frontend
+npm test
 npm run lint
 npm run build
 ```
